@@ -17,5 +17,13 @@ CORS(app, origins=[
 app.register_blueprint(counter)
 
 if __name__ == "__main__":
-    port = int(os.environ.get("SERVER_PORT", os.environ.get("PORT", 5000)))
+    print("Starting Flask backend...", flush=True)
+
+    port = int(os.environ.get(
+        "SERVER_PORT",
+        os.environ.get("PORT", 5000)
+    ))
+
+    print(f"Starting server on port {port}...", flush=True)
+
     serve(app, host="0.0.0.0", port=port)
