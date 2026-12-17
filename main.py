@@ -26,4 +26,4 @@ if __name__ == "__main__":
 
     print(f"Starting server on port {port}...", flush=True)
 
-    serve(app, host="0.0.0.0", port=port)
+    serve(app, host="78.154.103.30", port=port)
