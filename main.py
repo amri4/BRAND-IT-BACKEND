@@ -1,5 +1,7 @@
+import os
 from flask import Flask
 from flask_cors import CORS
+from waitress import serve
 
 from cogs.counter import counter
 
@@ -14,8 +16,5 @@ CORS(app, origins=[
 app.register_blueprint(counter)
 
 if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
-    )
+    port = int(os.environ.get("SERVER_PORT", os.environ.get("PORT", 5000)))
+    serve(app, host="0.0.0.0", port=port)
