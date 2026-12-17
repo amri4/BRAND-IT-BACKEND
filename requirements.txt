@@ -1,0 +1,5 @@
+mycord
+discord.py
+waitress
+flask
+flask_cors
