@@ -1,4 +1,6 @@
 from flask import Flask
+from flask_cors import CORS
+
 from cogs.counter import counter
 
 app = Flask(__name__)
