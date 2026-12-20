@@ -5,7 +5,6 @@ from flask_cors import CORS
 from waitress import serve
 
 from cogs.counter import counter
-from cogs.barcode import barcode
 
 app = Flask(__name__)
 
@@ -21,7 +20,6 @@ CORS(app, resources={
 })
 
 app.register_blueprint(counter)
-app.register_blueprint(barcode)
 
 if __name__ == "__main__":
     print("Starting Flask backend...", flush=True)
