@@ -7,6 +7,10 @@ from flask import request, jsonify
 from cogs.accounts.auth import verify_google_token
 from cogs.accounts.accounts import get_user, create_user
 
+from cogs.accounts.database import create_tables
+
+create_tables()
+
 from cogs.counter import counter
 
 app = Flask(__name__)
@@ -59,7 +63,7 @@ def google_login():
 
     return jsonify({
         "status": "existing_user"
-    })
+    }), 200
 
 app.register_blueprint(counter)
 
