@@ -1,13 +1,19 @@
 import os
 import mycord
-from flask import Flask
+from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 from waitress import serve
-from flask import request, jsonify
 
 from cogs.counter import counter
 
 app = Flask(__name__)
+
+app.config.update(
+    SECRET_KEY=os.environ["SECRET_KEY"],
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="None"
+)
 
 CORS(app, resources={
     r"/*": {
