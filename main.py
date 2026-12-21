@@ -73,6 +73,27 @@ def google_login():
     return jsonify({
         "status": "authenticated"
     })
+
+@app.route("/api/auth/me", methods=["GET"])
+def get_current_user():
+
+    google_id = session.get("google_id")
+
+    if not google_id:
+        return jsonify({"authenticated": False}), 401
+
+    user = get_user(google_id)
+
+    if not user:
+        session.clear()
+        return jsonify({"authenticated": False}), 401
+
+    return jsonify({
+        "authenticated": True,
+        "display_name": user[2],
+        "email": user[1]
+    })
+    
 app.register_blueprint(counter)
 
 if __name__ == "__main__":
