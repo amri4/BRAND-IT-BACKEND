@@ -15,6 +15,8 @@ from cogs.counter import counter
 
 app = Flask(__name__)
 
+app.secret_key = os.environ["SECRET_KEY"]
+
 CORS(app, resources={
     r"/*": {
         "origins": [
