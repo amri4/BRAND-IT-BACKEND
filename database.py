@@ -29,7 +29,7 @@ def create_tables():
     db.create_table(
         "family_members",
         """
-        user_id TEXT PRIMARY KEY,
+        google_id TEXT PRIMARY KEY,
         family_id TEXT NOT NULL,
         role TEXT NOT NULL,
         birth_date TEXT NOT NULL,
