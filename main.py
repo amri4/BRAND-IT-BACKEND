@@ -3,10 +3,9 @@ import mycord
 from flask import Flask
 from flask_cors import CORS
 from waitress import serve
-from flask import request, jsonify
+from flask import request, jsonify, session
 from cogs.accounts.auth import verify_google_token
 from cogs.accounts.accounts import (get_user, create_user, get_membership)
-from flask import session
 
 from cogs.accounts.database import create_tables
 
