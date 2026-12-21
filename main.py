@@ -5,7 +5,7 @@ from flask_cors import CORS
 from waitress import serve
 from flask import request, jsonify
 from cogs.accounts.auth import verify_google_token
-from cogs.accounts.accounts import get_user, create_user
+from cogs.accounts.accounts import (get_user, create_user, get_membership)
 from flask import session
 
 from cogs.accounts.database import create_tables
@@ -37,26 +37,21 @@ CORS(app, supports_credentials=True, resources={
 })
 
 @app.route("/api/auth/google", methods=["POST"])
+@app.route("/api/auth/google", methods=["POST"])
 def google_login():
 
-    data = request.get_json()
+    data = request.get_json(silent=True)
 
     if not data or not data.get("token"):
-        return jsonify({
-            "error": "Missing Google token"
-        }), 400
+        return jsonify({"error": "Missing token"}), 400
 
     google_user = verify_google_token(data["token"])
 
     if not google_user:
-        return jsonify({
-            "error": "Invalid Google token"
-        }), 401
+        return jsonify({"error": "Invalid Google token"}), 401
 
-    if not google_user.get("email_verified"):
-        return jsonify({
-            "error": "Google email is not verified"
-        }), 401
+    if not google_user["email_verified"]:
+        return jsonify({"error": "Email not verified"}), 401
 
     user = get_user(google_user["google_id"])
 
@@ -67,16 +62,19 @@ def google_login():
             google_user["display_name"]
         )
 
-        return jsonify({
-            "status": "new_user"
-        })
     session.clear()
     session["google_id"] = google_user["google_id"]
 
-    return jsonify({
-        "status": "existing_user"
-    }), 200
+    membership = get_membership(google_user["google_id"])
 
+    if not membership:
+        return jsonify({
+            "status": "registration_required"
+        })
+
+    return jsonify({
+        "status": "authenticated"
+    })
 app.register_blueprint(counter)
 
 if __name__ == "__main__":
