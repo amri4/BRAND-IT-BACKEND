@@ -6,6 +6,7 @@ from waitress import serve
 from flask import request, jsonify
 from cogs.accounts.auth import verify_google_token
 from cogs.accounts.accounts import get_user, create_user
+from flask import session
 
 from cogs.accounts.database import create_tables
 
@@ -17,7 +18,14 @@ app = Flask(__name__)
 
 app.secret_key = os.environ["SECRET_KEY"]
 
-CORS(app, resources={
+app.config.update(
+    SECRET_KEY=os.environ["SECRET_KEY"],
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_SAMESITE="None"
+)
+
+CORS(app, supports_credentials=True, resources={
     r"/*": {
         "origins": [
             "http://127.0.0.1:8000",
@@ -62,6 +70,8 @@ def google_login():
         return jsonify({
             "status": "new_user"
         })
+    session.clear()
+    session["google_id"] = google_user["google_id"]
 
     return jsonify({
         "status": "existing_user"
