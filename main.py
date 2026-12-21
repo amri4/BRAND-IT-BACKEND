@@ -36,7 +36,6 @@ CORS(app, supports_credentials=True, resources={
 })
 
 @app.route("/api/auth/google", methods=["POST"])
-@app.route("/api/auth/google", methods=["POST"])
 def google_login():
 
     data = request.get_json(silent=True)
