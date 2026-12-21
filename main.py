@@ -6,6 +6,12 @@ from waitress import serve
 
 from cogs.counter import counter
 from cogs.accounts.database import create_tables
+from cogs.accounts.auth import verify_google_token
+from cogs.accounts.accounts import (
+    get_user,
+    create_user,
+    get_membership
+)
 
 app = Flask(__name__)
 create_tables()
