@@ -15,17 +15,20 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="None"
 )
 
-CORS(app, resources={
-    r"/*": {
-        "origins": [
-            "http://127.0.0.1:8000",
-            "http://localhost:8000",
-            "http://127.0.0.1:8158",
-            "https://localhost"
-        ]
+CORS(
+    app,
+    supports_credentials=True,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://127.0.0.1:8000",
+                "http://localhost:8000",
+                "http://127.0.0.1:8158",
+                "https://localhost"
+            ]
+        }
     }
-})
-
+)
 app.register_blueprint(counter)
 
 if __name__ == "__main__":
