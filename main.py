@@ -10,11 +10,11 @@ from flask import session
 
 from cogs.accounts.database import create_tables
 
-create_tables()
-
 from cogs.counter import counter
 
 app = Flask(__name__)
+
+create_tables()
 
 app.secret_key = os.environ["SECRET_KEY"]
 
