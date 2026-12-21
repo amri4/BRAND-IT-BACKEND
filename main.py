@@ -5,6 +5,7 @@ from flask_cors import CORS
 from waitress import serve
 
 from cogs.counter import counter
+from cogs.accounts.database import create_tables
 
 app = Flask(__name__)
 
