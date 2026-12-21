@@ -3,6 +3,9 @@ import mycord
 from flask import Flask
 from flask_cors import CORS
 from waitress import serve
+from flask import request, jsonify
+from cogs.accounts.auth import verify_google_token
+from cogs.accounts.accounts import get_user, create_user
 
 from cogs.counter import counter
 
@@ -18,6 +21,45 @@ CORS(app, resources={
         ]
     }
 })
+
+@app.route("/api/auth/google", methods=["POST"])
+def google_login():
+
+    data = request.get_json()
+
+    if not data or not data.get("token"):
+        return jsonify({
+            "error": "Missing Google token"
+        }), 400
+
+    google_user = verify_google_token(data["token"])
+
+    if not google_user:
+        return jsonify({
+            "error": "Invalid Google token"
+        }), 401
+
+    if not google_user.get("email_verified"):
+        return jsonify({
+            "error": "Google email is not verified"
+        }), 401
+
+    user = get_user(google_user["google_id"])
+
+    if not user:
+        create_user(
+            google_user["google_id"],
+            google_user["email"],
+            google_user["display_name"]
+        )
+
+        return jsonify({
+            "status": "new_user"
+        })
+
+    return jsonify({
+        "status": "existing_user"
+    })
 
 app.register_blueprint(counter)
 
