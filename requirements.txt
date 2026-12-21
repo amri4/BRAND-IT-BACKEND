@@ -4,3 +4,4 @@ waitress
 flask
 flask_cors
 google-auth
+requests
