@@ -1,5 +1,7 @@
+
 from google.oauth2 import id_token
 from google.auth.transport import requests
+
 
 GOOGLE_CLIENT_ID = "3806002998-v2idmk9sok0futk7b18gm0sn2mi09eoh.apps.googleusercontent.com"
 
@@ -16,8 +18,9 @@ def verify_google_token(token):
         return {
             "google_id": user["sub"],
             "email": user["email"],
-            "display_name": user.get("name", "")
+            "display_name": user.get("name", ""),
+            "email_verified": user.get("email_verified", False)
         }
 
-    except ValueError:
+    except (ValueError, KeyError):
         return None
