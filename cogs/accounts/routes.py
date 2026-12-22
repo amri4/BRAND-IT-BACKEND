@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify, session
+from datetime import date
 
 from .auth import verify_google_token
-from .accounts import (get_user, create_user, get_membership)
+from .accounts import (get_user, create_user, get_membership, create_family)
 
 accounts = Blueprint("accounts", __name__)
 
@@ -65,4 +66,72 @@ def get_current_user():
         "registered": membership is not None,
         "display_name": user[2],
         "email": user[1]
+    })
+
+
+
+@accounts.route("/api/auth/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    return jsonify({
+        "success": True,
+        "message": "Logged out successfully"
+    })
+
+
+
+@accounts.route("/api/auth/register", methods=["POST"])
+def register():
+
+    google_id = session.get("google_id")
+
+    if not google_id:
+        return jsonify({"error": "Not authenticated"}), 401
+
+    if get_membership(google_id):
+        return jsonify({"error": "Already registered"}), 409
+
+    data = request.get_json(silent=True)
+
+    if not data:
+        return jsonify({"error": "Invalid request"}), 400
+
+    family_name = data.get("family_name", "").strip()
+    relationship = data.get("relationship", "").lower()
+    birth_date = data.get("birth_date", "")
+
+    allowed_relationships = {
+        "father", "mother", "son", "daughter",
+        "brother", "sister", "grandfather",
+        "grandmother", "other"
+    }
+
+    if not family_name or len(family_name) > 80:
+        return jsonify({"error": "Invalid family name"}), 400
+
+    if relationship not in allowed_relationships:
+        return jsonify({"error": "Invalid relationship"}), 400
+
+    try:
+        parsed_date = date.fromisoformat(birth_date)
+
+        if parsed_date > date.today():
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid birth date"}), 400
+
+    family_id, invite_code = create_family(
+        family_name,
+        google_id,
+        birth_date,
+        relationship
+    )
+
+    return jsonify({
+        "status": "registered",
+        "family_id": family_id,
+        "invite_code": invite_code
     })
