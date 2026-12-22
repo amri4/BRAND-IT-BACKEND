@@ -90,8 +90,11 @@ def get_current_user():
         session.clear()
         return jsonify({"authenticated": False}), 401
 
+    membership = get_membership(google_id)
+    
     return jsonify({
         "authenticated": True,
+        "registered": membership is not None,
         "display_name": user[2],
         "email": user[1]
     })
