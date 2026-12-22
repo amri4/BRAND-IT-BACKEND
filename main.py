@@ -3,6 +3,7 @@ import mycord
 from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 from waitress import serve
+from datetime import date
 
 from cogs.counter import counter
 from cogs.accounts.database import create_tables
