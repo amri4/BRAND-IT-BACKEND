@@ -6,6 +6,8 @@ from waitress import serve
 from datetime import date
 
 from cogs.counter import counter
+from cogs.accounts.routes import accounts
+
 from cogs.accounts.database import create_tables
 from cogs.accounts.auth import verify_google_token
 from cogs.accounts.accounts import (
@@ -40,6 +42,7 @@ CORS(
     }
 )
 app.register_blueprint(counter)
+app.register_blueprint(accounts)
 
 @app.route("/api/auth/google", methods=["POST"])
 def google_login():
