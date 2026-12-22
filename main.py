@@ -106,6 +106,60 @@ def logout():
         "message": "Logged out successfully"
     })
 
+@app.route("/api/auth/register", methods=["POST"])
+def register():
+
+    google_id = session.get("google_id")
+
+    if not google_id:
+        return jsonify({"error": "Not authenticated"}), 401
+
+    if get_membership(google_id):
+        return jsonify({"error": "Already registered"}), 409
+
+    data = request.get_json(silent=True)
+
+    if not data:
+        return jsonify({"error": "Invalid request"}), 400
+
+    family_name = data.get("family_name", "").strip()
+    relationship = data.get("relationship", "").lower()
+    birth_date = data.get("birth_date", "")
+
+    allowed_relationships = {
+        "father", "mother", "son", "daughter",
+        "brother", "sister", "grandfather",
+        "grandmother", "other"
+    }
+
+    if not family_name or len(family_name) > 80:
+        return jsonify({"error": "Invalid family name"}), 400
+
+    if relationship not in allowed_relationships:
+        return jsonify({"error": "Invalid relationship"}), 400
+
+    try:
+        parsed_date = date.fromisoformat(birth_date)
+
+        if parsed_date > date.today():
+            raise ValueError
+
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid birth date"}), 400
+
+    family_id, invite_code = create_family(
+        family_name,
+        google_id,
+        birth_date,
+        relationship
+    )
+
+    return jsonify({
+        "status": "registered",
+        "family_id": family_id,
+        "invite_code": invite_code
+    })
+
 if __name__ == "__main__":
     print("Starting Flask backend...", flush=True)
 
