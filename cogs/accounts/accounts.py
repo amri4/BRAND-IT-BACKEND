@@ -1,5 +1,8 @@
 from cogs.accounts.database import db
 from datetime import datetime, timezone
+import secrets
+import hashlib
+import uuid
 
 def get_user(google_id):
     return db.fetchone(
@@ -31,3 +34,13 @@ def get_family(family_id):
         "family_id = ?",
         (family_id,)
     )
+
+def generate_invite_code():
+
+    code = secrets.token_urlsafe(9)
+
+    code_hash = hashlib.sha256(
+        code.encode()
+    ).hexdigest()
+
+    return code, code_hash
