@@ -44,3 +44,39 @@ def generate_invite_code():
     ).hexdigest()
 
     return code, code_hash
+
+def create_family(name, google_id, birth_date, relationship):
+
+    family_id = uuid.uuid4().hex
+
+    invite_code, invite_code_hash = generate_invite_code()
+
+    created_at = datetime.now(timezone.utc).isoformat()
+
+    db.insert(
+        "families",
+        "family_id, name, invite_code_hash, created_by, created_at",
+        (
+            family_id,
+            name,
+            invite_code_hash,
+            google_id,
+            created_at
+        )
+    )
+
+    joined_at = datetime.now(timezone.utc).isoformat()
+
+    db.insert(
+        "family_members",
+        "google_id, family_id, role, birth_date, joined_at",
+        (
+            google_id,
+            family_id,
+            relationship,
+            birth_date,
+            joined_at
+        )
+    )
+
+    return family_id, invite_code
