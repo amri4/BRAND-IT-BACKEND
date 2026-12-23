@@ -4,13 +4,10 @@ from flask import Flask
 from flask_cors import CORS
 from waitress import serve
 
-from cogs.accounts.database import create_tables
 from cogs.counter import counter
-from cogs.accounts.routes import accounts
 
 
 app = Flask(__name__)
-create_tables()
 
 app.config.update(
     SECRET_KEY=os.environ["SECRET_KEY"],
@@ -34,7 +31,6 @@ CORS(
     }
 )
 app.register_blueprint(counter)
-app.register_blueprint(accounts)
 
 
 if __name__ == "__main__":
