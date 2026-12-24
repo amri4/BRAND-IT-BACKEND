@@ -38,7 +38,8 @@ def send_verification_email(recipient, first_name, last_name, code):
         print("Email sent")
         return True
     except Exception as error:
-        print(type(error).__name__, error)
+        import traceback
+        traceback.print_exc()
         return False
 
     finally:
