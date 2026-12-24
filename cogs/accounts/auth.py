@@ -1,5 +1,4 @@
 import re
-from flask import jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from .database import db
 
@@ -17,7 +16,7 @@ def register(first_name, last_name, email, password):
     email_form = "^[a-z0-9]+@[a-z0-9]+\.[a-z]+$"
 
     if not re.fullmatch(email_form, email):
-        return "Invalid email address"
+        return "Invalid email account"
 
     hashed_password = generate_password_hash(password)
     
@@ -45,16 +44,16 @@ def login(email, password):
         (email,)
     )
     if account is None:
-        return "Account not found"
+        return "Invalid email or password"
 
     password_valid = check_password_hash(account[4], password)
 
     if not password_valid:
-        return "Incorrect password"
+        return "Invalid email or password"
 
-    return jsonify({
+    return {
         "id": account[0],
         "first_name": account[1],
         "last_name": account[2],
         "email": account[3]
-    })
+    }
