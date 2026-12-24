@@ -56,7 +56,21 @@ def register(first_name, last_name, email, password):
             code_expires
         )
     )
-    return "success"
+    return {
+        "status": "success"
+    }
+
+
+
+def verify_email(email, code):
+
+    account = db.fetchone(
+        "accounts",
+        "email = ?",
+        (email,)
+    )
+    if account is None:
+        return "Account not found"
 
 
 
