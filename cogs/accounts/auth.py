@@ -72,6 +72,9 @@ def verify_email(email, code):
     if account is None:
         return "Account not found"
 
+    if time.time() > account[7]:
+        return "Verification code expired"
+
 
 
 def login(email, password):
