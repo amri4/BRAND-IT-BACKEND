@@ -1,7 +1,6 @@
-from cogs.accounts.mailer import send_verification_email
 from dotenv import load_dotenv
-
 load_dotenv()
+from cogs.accounts.mailer import send_verification_email
 
 recipient = "amri.supreme123@gmail.com"
 first_name = "Amri"
