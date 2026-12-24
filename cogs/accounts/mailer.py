@@ -9,6 +9,8 @@ def send_verification_email(recipient, first_name, last_name, code):
     message = EmailMessage()
     sender = os.getenv("EMAIL_ADDRESS")
     password = os.getenv("EMAIL_PASSWORD")
+    print("Email loaded:", bool(sender))
+    print("Password loaded:", bool(password))
 
     message["From"] = sender
     message["To"] = recipient
