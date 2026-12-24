@@ -86,7 +86,8 @@ def verify_email(email, code):
         (1, email)
     )
     return {
-        "status":
+        "status": "success",
+        "message": "Email verified successfully"
     }
 
 
