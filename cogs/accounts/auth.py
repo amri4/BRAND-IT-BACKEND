@@ -71,9 +71,10 @@ def verify_email(email, code):
     )
     if account is None:
         return "Account not found"
-
     if time.time() > account[7]:
         return "Verification code expired"
+
+    code_valid = check_password_hash(account[6], code)
 
 
 
