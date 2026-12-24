@@ -3,6 +3,13 @@ from .database import db
 
 def register(first_name, last_name, email, password):
     hashed_password = generate_password_hash(password)
+    email_exists = db.exists(
+        "accounts",
+        "email = ?",
+        (email,)
+    )
+    if email_exists:
+        return "This email is already registered"
     db.insert(
         "accounts",
         "first_name, last_name, email, password",
