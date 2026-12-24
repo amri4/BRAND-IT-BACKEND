@@ -36,8 +36,24 @@ def register(first_name, last_name, email, password):
         return "This email is already registered"
     db.insert(
         "accounts",
-        "first_name, last_name, email, password",
-        (first_name, last_name, email, hashed_password)
+        """
+        first_name,
+        last_name,
+        email,
+        password,
+        is_verified,
+        verification_code,
+        code_expires
+        """,
+        (
+            first_name,
+            last_name,
+            email,
+            hashed_password,
+            0,
+            hashed_code,
+            code_expires
+        )
     )
     return "success"
 
