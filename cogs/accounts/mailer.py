@@ -33,7 +33,8 @@ def send_verification_email(recipient, first_name, last_name, code):
         server.login(sender, password)
         server.send_message(message)
         return True
-    except Exception:
+    except Exception as error:
+        print(type(error).__name__, error)
         return False
 
     finally:
