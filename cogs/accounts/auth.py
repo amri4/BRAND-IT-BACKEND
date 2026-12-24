@@ -69,6 +69,9 @@ def login(email, password):
     if account is None:
         return "Invalid email or password"
 
+    if not account[5]:
+        return "Please verify your email first"
+
     password_valid = check_password_hash(account[4], password)
 
     if not password_valid:
