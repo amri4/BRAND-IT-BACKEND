@@ -23,12 +23,12 @@ def send_verification_email(recipient, first_name, last_name, code):
         Here is your OTP Code:
                 {code}
 
-        Note: The code lasts 10 minuts.
+        Note: The code lasts 10 minutes.
         """
     )
     server = None
     try:
-        server = smtplib.SMTP(host="smtp.gmail.com", port="587")
+        server = smtplib.SMTP(host="smtp.gmail.com", port=587)
         server.starttls()
         server.login(sender, password)
         server.send_message(message)
@@ -38,4 +38,4 @@ def send_verification_email(recipient, first_name, last_name, code):
 
     finally:
         if server is not None:
-            server.quit()
+            server.close()
