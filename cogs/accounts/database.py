@@ -1,0 +1,12 @@
+import mycord
+
+db = mycord.DB()
+
+def create_tables():
+    db.create_table(
+        "accounts",
+        """
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        first_name TEXT NOT NULL,
+        last_name TEXT"""
+    )
