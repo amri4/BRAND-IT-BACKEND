@@ -9,18 +9,38 @@ from .mailer import send_verification_email
 def register(first_name, last_name, email, password):
 
     if not first_name:
-        return "Please enter your first name"
+        return {
+            "status": "error",
+            "field": "first_name",
+            "message": "Please enter your first name"
+        }
     elif not last_name:
-        return "Please enter your last name"
+        return {
+            "status": "error",
+            "field": "last_name",
+            "message": "Please enter your last name"
+        }
     elif not email:
-        return "Please enter your email"
+        return {
+            "status": "error",
+            "field": "email",
+            "message": "Please enter your email"
+        }
     elif not password:
-        return "Please enter your password"
+        return {
+            "status": "error",
+            "field": "password",
+            "message": "Please enter your password"
+        }
    
     email_form = "^[a-z0-9]+@[a-z0-9]+\.[a-z]+$"
 
     if not re.fullmatch(email_form, email):
-        return "Invalid email account"
+        return {
+            "status": "error",
+            "field": "email",
+            "message": "Invalid email account"
+        }
 
     hashed_password = generate_password_hash(password)
     
@@ -30,7 +50,11 @@ def register(first_name, last_name, email, password):
         (email,)
     )
     if email_exists:
-        return "This email is already registered"
+        return {
+            "status": "error",
+            "field": "email",
+            "message": "This email is already registered"
+        }
         
     verification_code = secrets.randbelow(900000) + 100000
     code_expires = time.time() + 600
@@ -60,10 +84,15 @@ def register(first_name, last_name, email, password):
     ver_email = send_verification_email(email, first_name, last_name, verification_code)
 
     if not ver_email:
-        return "An error occured while sending the OTP Code"
+        return {
+            "status": "error",
+            "field": "general",
+            "message": "An error occured while sending the OTP Code"
+        }
     
     return {
-        "status": "success"
+        "status": "pending_verification",
+        "message": "Verification code sent successfully"
     }
 
 
@@ -76,7 +105,11 @@ def verify_email(email, code):
         (email,)
     )
     if account is None:
-        return "Account not found"
+        return {
+            "status": "error",
+            "field": "email",
+            "message": "Account not found"
+        }
     if account[5] == 1:
         return "Email already verified"
     if time.time() > account[7]:
