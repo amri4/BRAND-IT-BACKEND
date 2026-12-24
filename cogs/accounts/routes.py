@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, session
 from .auth import register, verify_email, login
 
 accounts = Blueprint("accounts", __name__, url_prefix="/api/accounts")
