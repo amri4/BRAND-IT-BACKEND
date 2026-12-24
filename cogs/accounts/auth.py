@@ -8,8 +8,8 @@ from .database import db
 def register(first_name, last_name, email, password):
 
     verification_code = secrets.randbelow(900000) + 100000
-
-    
+    code_expires = time.time()
+    hashed_code = generate_password_hash(str(verification_code))
     
     if not first_name:
         return "Please enter your first name"
