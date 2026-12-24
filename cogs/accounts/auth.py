@@ -71,19 +71,21 @@ def verify_email(email, code):
     )
     if account is None:
         return "Account not found"
+    if account[5] == 1:
+        return "Email already verified"
     if time.time() > account[7]:
         return "Verification code expired"
 
-    code_valid = check_password_hash(account[6], code)
+    code_valid = check_password_hash(account[6], str(code))
 
     if not code_valid:
         return "Invalid verification code"
 
     db.update(
         "accounts",
-        "is_verified = ?",
+        "is_verified = ?, verification_code = ?, code_expires = ?",
         "email = ?",
-        (1, email)
+        (1,None, None, email)
     )
     return {
         "status": "success",
