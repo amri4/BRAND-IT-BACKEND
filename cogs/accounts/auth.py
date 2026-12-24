@@ -1,7 +1,9 @@
+import re
 from werkzeug.security import generate_password_hash, check_password_hash
 from .database import db
 
 def register(first_name, last_name, email, password):
+    
     if not first_name:
         return "Please enter your first name"
     elif not last_name:
@@ -10,7 +12,14 @@ def register(first_name, last_name, email, password):
         return "Please enter your email"
     elif not password:
         return "Please enter your password"
+   
+    email_form = "^[a-z0-9]+@[a-z0-9]+\.[a-z]+$"
+
+    if not re.fullmatch(email_form, email):
+        return "Invalid email address"
+
     hashed_password = generate_password_hash(password)
+    
     email_exists = db.exists(
         "accounts",
         "email = ?",
