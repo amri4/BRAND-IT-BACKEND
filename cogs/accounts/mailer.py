@@ -28,3 +28,6 @@ def send_verification_email(recipient, first_name, last_name, code):
     )
     server = smtplib.SMTP()
     server.starttls()
+    server.login(sender, password)
+    server.send_message(message)
+    server.quit()
