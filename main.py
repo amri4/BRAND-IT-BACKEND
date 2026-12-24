@@ -6,6 +6,7 @@ from waitress import serve
 from dotenv import load_dotenv
 
 from cogs.counter import counter
+from cogs.accounts.routes import accounts
 
 load_dotenv()
 
@@ -33,6 +34,7 @@ CORS(
     }
 )
 app.register_blueprint(counter)
+app.register_blueprint(accounts)
 
 
 if __name__ == "__main__":
