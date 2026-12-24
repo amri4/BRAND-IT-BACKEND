@@ -85,6 +85,9 @@ def verify_email(email, code):
         "email = ?",
         (1, email)
     )
+    return {
+        "status":
+    }
 
 
 
