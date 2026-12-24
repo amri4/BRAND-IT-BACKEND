@@ -1,6 +1,10 @@
 import re
+import secrets
+import time
 from werkzeug.security import generate_password_hash, check_password_hash
 from .database import db
+
+verification_code = secrets.randbelow(900000) + 100000
 
 def register(first_name, last_name, email, password):
     
