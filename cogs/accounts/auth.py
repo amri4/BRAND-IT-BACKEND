@@ -78,7 +78,13 @@ def verify_email(email, code):
 
     if not code_valid:
         return "Invalid verification code"
-        
+
+    db.update(
+        "accounts",
+        "is_verified = ?",
+        "email = ?",
+        (1, email)
+    )
 
 
 
