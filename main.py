@@ -3,9 +3,11 @@ import mycord
 from flask import Flask
 from flask_cors import CORS
 from waitress import serve
+from dotenv import load_dotenv
 
 from cogs.counter import counter
 
+load_dotenv()
 
 app = Flask(__name__)
 
