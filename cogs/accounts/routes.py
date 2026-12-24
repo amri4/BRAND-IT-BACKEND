@@ -1,6 +1,6 @@
-from flask import Blueprint
+from flask import Blueprint, request, jsonify
 
-accounts = Blueprint("accounts", __name__)
+accounts = Blueprint("accounts", __name__, url_prefix="/api/accounts")
 
-@accounts.route("/api/accounts/register", methods=["POST"])
+@accounts.route("/register", methods=["POST"])
 def registration():
