@@ -26,12 +26,16 @@ def send_verification_email(recipient, first_name, last_name, code):
         Note: The code lasts 10 minuts.
         """
     )
+    server = None
     try:
         server = smtplib.SMTP(host="smtp.gmail.com", port="587")
         server.starttls()
         server.login(sender, password)
         server.send_message(message)
-        server.quit()
         return True
     except Exception:
         return False
+
+    finally:
+        if server is not None:
+            server.quit()
