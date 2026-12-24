@@ -76,6 +76,10 @@ def verify_email(email, code):
 
     code_valid = check_password_hash(account[6], code)
 
+    if not code_valid:
+        return "Invalid verification code"
+        
+
 
 
 def login(email, password):
