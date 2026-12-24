@@ -3,6 +3,7 @@ import secrets
 import time
 from werkzeug.security import generate_password_hash, check_password_hash
 from .database import db
+from .mailer import send_verification_email
 
 
 def register(first_name, last_name, email, password):
@@ -56,6 +57,11 @@ def register(first_name, last_name, email, password):
             code_expires
         )
     )
+    ver_email = send_verification_email(email, first_name, last_name, verification_code)
+
+    if not ver_email:
+        return "An error occured while sending the OTP Code"
+    
     return {
         "status": "success"
     }
