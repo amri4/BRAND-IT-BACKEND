@@ -11,5 +11,8 @@ def create_tables():
         last_name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL
+        verified INTEGER,
+        verification_code TEXT,
+        code_expires INTEGER
         """
     )
