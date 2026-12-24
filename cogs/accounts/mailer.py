@@ -28,7 +28,7 @@ def send_verification_email(recipient, first_name, last_name, code):
     )
     server = None
     try:
-        server = smtplib.SMTP(host="smtp.gmail.com", port=587)
+        server = smtplib.SMTP_SSL(host="smtp.gmail.com", port=465)
         print("Connected")
         server.starttls()
         print("TLS ready")
