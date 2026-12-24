@@ -29,9 +29,13 @@ def send_verification_email(recipient, first_name, last_name, code):
     server = None
     try:
         server = smtplib.SMTP(host="smtp.gmail.com", port=587)
+        print("Connected")
         server.starttls()
+        print("TLS ready")
         server.login(sender, password)
+        print("Logged in")
         server.send_message(message)
+        print("Email sent")
         return True
     except Exception as error:
         print(type(error).__name__, error)
