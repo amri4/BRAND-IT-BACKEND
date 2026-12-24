@@ -4,7 +4,7 @@ from .database import db
 def register(first_name, last_name, email, password):
     if not first_name:
         return "Please enter your first name"
-    elif not last name:
+    elif not last_name:
         return "Please enter your last name"
     elif not email:
         return "Please enter your email"
