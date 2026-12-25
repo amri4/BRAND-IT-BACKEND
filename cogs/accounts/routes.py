@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify, session
+from .database import db
 from .auth import register, verify_email, login
 
 accounts = Blueprint("accounts", __name__, url_prefix="/api/accounts")
@@ -61,6 +62,35 @@ def logging_in():
     result = login(email, password)
 
     if result["status"] == "logged_in":
+        session.clear()
         session["user_id"] = result["id"]
 
     return jsonify(result)
+
+
+
+@accounts.route("/session", methods=["GET"])
+def running_sessions():
+    running_session = session.get("user_id")
+
+    if not running_session:
+        return jsonify({
+            "status": "not_logged_in"
+        })
+    account = db.fetchone(
+        "accounts",
+        "id = ?",
+        (running_session,)
+    )
+    if account is None or not account[5]:
+        session.clear()
+        return jsonify({
+            "status": "not_logged_in"
+        })
+    return jsonify({
+        "status": "logged_in",
+        "id": account[0],
+        "first_name": account[1],
+        "last_name": account[2],
+        "email": account[3]
+    })
