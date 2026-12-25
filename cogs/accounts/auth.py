@@ -153,10 +153,17 @@ def login(email, password):
         (email,)
     )
     if account is None:
-        return "Invalid email or password"
+        return  {
+            "status": "error",
+            "field": "general",
+            "message": "Invalid email or password"
+        }
 
     if not account[5]:
-        return "Please verify your email first"
+        return {
+            "status": "error",
+            "field"
+        }
 
     password_valid = check_password_hash(account[4], password)
 
