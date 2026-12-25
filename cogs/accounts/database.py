@@ -10,7 +10,7 @@ def create_tables():
         first_name TEXT NOT NULL,
         last_name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
-        password TEXT NOT NULL
+        password TEXT NOT NULL,
         is_verified INTEGER DEFAULT 0,
         verification_code TEXT,
         code_expires INTEGER
