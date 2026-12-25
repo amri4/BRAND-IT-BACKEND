@@ -37,10 +37,10 @@ def verification():
             "message": "Invalid request data."
         }), 400
 
-    email = data.get("email")
+    registration_token = data.get("registration_token")
     code = data.get("code")
 
-    result = verify_email(email, code)
+    result = verify_email(registration_token, code)
 
     return jsonify(result)
 
