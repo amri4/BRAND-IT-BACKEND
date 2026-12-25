@@ -22,6 +22,7 @@ def create_tables():
         email TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL,
         verification_code TEXT,
-        code_expires INTEGER
+        code_expires INTEGER,
+        registration_token TEXT UNIQUE NOT NULL
         """
     )
