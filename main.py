@@ -7,9 +7,11 @@ from dotenv import load_dotenv
 load_dotenv()
 from cogs.counter import counter
 from cogs.accounts.routes import accounts
+from cogs.accounts.database import create_tables
 
 
 app = Flask(__name__)
+create_tables()
 
 app.config.update(
     SECRET_KEY=os.environ["SECRET_KEY"],
