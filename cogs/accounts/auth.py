@@ -8,6 +8,8 @@ from .mailer import send_verification_email
 
 def register(first_name, last_name, email, password):
 
+    registration_token = secrets.token_urlsafe(32)
+
     if not first_name:
         return {
             "status": "error",
@@ -73,7 +75,8 @@ def register(first_name, last_name, email, password):
         email,
         password,
         verification_code,
-        code_expires
+        code_expires,
+        registration_token
         """,
         (
             first_name,
@@ -81,7 +84,8 @@ def register(first_name, last_name, email, password):
             email,
             hashed_password,
             hashed_code,
-            code_expires
+            code_expires,
+            registration_token
         )
     )
     ver_email = send_verification_email(email, first_name, last_name, verification_code)
@@ -100,6 +104,7 @@ def register(first_name, last_name, email, password):
     
     return {
         "status": "pending_verification",
+        "registration_token": registration_token,
         "message": "Verification code sent successfully"
     }
 
