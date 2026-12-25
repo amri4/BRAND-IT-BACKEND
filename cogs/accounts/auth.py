@@ -110,29 +110,18 @@ def register(first_name, last_name, email, password):
 
 
 
-def verify_email(email, code):
+def verify_email(registration_token, code):
 
     pending = db.fetchone(
         "pending_accounts",
-        "email = ?",
-        (email,)
-    )
-    verified = db.fetchone(
-        "accounts",
-        "email = ?",
-        (email,)
+        "registration_token = ?",
+        (registration_token,)
     )
     if pending is None:
         return {
             "status": "error",
             "field": "email",
             "message": "Account not found"
-        }
-    if verified:
-        return {
-            "status": "error",
-            "field": "email",
-            "message": "Email already verified"
         }
     if time.time() > pending[6]:
         return {
@@ -156,8 +145,8 @@ def verify_email(email, code):
     )
     db.delete(
         "pending_accounts",
-        "email = ?",
-        (email,)
+        "registration_token = ?",
+        (registration_token,)
     )
     return {
         "status": "registered",
