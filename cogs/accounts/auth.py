@@ -49,7 +49,12 @@ def register(first_name, last_name, email, password):
         "email = ?",
         (email,)
     )
-    if email_exists:
+    pending_exists = db.exists(
+        "pending_accounts",
+        "email = ?",
+        (email,)
+    )
+    if email_exists or pending_exists:
         return {
             "status": "error",
             "field": "email",
@@ -82,6 +87,11 @@ def register(first_name, last_name, email, password):
     ver_email = send_verification_email(email, first_name, last_name, verification_code)
 
     if not ver_email:
+        db.delete(
+            "pending_accounts",
+            "email = ?",
+            (email,)
+        )
         return {
             "status": "error",
             "field": "general",
@@ -97,23 +107,23 @@ def register(first_name, last_name, email, password):
 
 def verify_email(email, code):
 
-    account = db.fetchone(
+    pending = db.fetchone(
         "pending_accounts",
         "email = ?",
         (email,)
     )
-    pending = db.fetchone(
+    verified = db.fetchone(
         "accounts",
         "email = ?",
         (email,)
     )
-    if account is None:
+    if pending is None:
         return {
             "status": "error",
             "field": "email",
             "message": "Account not found"
         }
-    if pending:
+    if verified:
         return {
             "status": "error",
             "field": "email",
@@ -134,16 +144,15 @@ def verify_email(email, code):
             "field": "code",
             "message": "Invalid verification code"
         }
+    db.insert(
+        "accounts",
+        "first_name, last_name, email, password",
+        (pending[1], pending[2], pending[3], pending[4])
+    )
     db.delete(
         "pending_accounts",
         "email = ?",
         (email,)
-    )
-    db.insert(
-        "accounts",
-        "is_verified = ?, verification_code = ?, code_expires = ?",
-        "email = ?",
-        (1,None, None, email)
     )
     return {
         "status": "registered",
@@ -159,20 +168,23 @@ def login(email, password):
         "email = ?",
         (email,)
     )
-    if account is None:
-        return  {
-            "status": "error",
-            "field": "general",
-            "message": "Invalid email or password"
-        }
-
-    if not account[5]:
+    pending = db.fetchone(
+        "pending_accounts",
+        "email = ?",
+        (email,)
+    )
+    if pending:
         return {
             "status": "error",
             "field": "email",
             "message": "This email isn't verified"
         }
-
+    if account is None:
+        return {
+            "status": "error",
+            "field": "general",
+            "message": "Invalid email or password"
+        }
     password_valid = check_password_hash(account[4], password)
 
     if not password_valid:
