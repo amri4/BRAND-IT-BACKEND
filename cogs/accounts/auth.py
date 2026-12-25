@@ -139,7 +139,7 @@ def verify_email(email, code):
         (1,None, None, email)
     )
     return {
-        "status": "success",
+        "status": "registered",
         "message": "Email verified successfully"
     }
 
@@ -162,7 +162,7 @@ def login(email, password):
     if not account[5]:
         return {
             "status": "error",
-            "field": "general",
+            "field": "email",
             "message": "This email isn't verified"
         }
 
