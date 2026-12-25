@@ -94,3 +94,12 @@ def running_sessions():
         "last_name": account[2],
         "email": account[3]
     })
+
+
+
+@accounts.route("/logout", methods=["POST"])
+def logging_out():
+    session.clear()
+    return jsonify({
+        "status": "logged_out"
+    })
