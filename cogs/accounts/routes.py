@@ -47,7 +47,7 @@ def verification():
 
 @accounts.route("/login", methods=["POST"])
 def logging_in():
-    data = request.json()
+    data = request.get_json()
 
     if not data:
         return jsonify({
@@ -59,5 +59,8 @@ def logging_in():
     password = data.get("password")
 
     result = login(email, password)
+
+    if result["status"] == "logged_in":
+        session["user_id"] = result["id"]
 
     return jsonify(result)
