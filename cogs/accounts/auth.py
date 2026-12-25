@@ -33,7 +33,7 @@ def register(first_name, last_name, email, password):
             "message": "Please enter your password"
         }
    
-    email_form = "^[a-z0-9]+@[a-z0-9]+\.[a-z]+$"
+    email_form = "^[a-z0-9._%+-]+@[a-z0-9]+\.[a-z]+$"
 
     if not re.fullmatch(email_form, email):
         return {
