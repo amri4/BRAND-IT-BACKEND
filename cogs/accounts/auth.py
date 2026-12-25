@@ -155,6 +155,32 @@ def verify_email(registration_token, code):
 
 
 
+def resend_verification_code(registration_token):
+    pending = db.fetchone(
+        "pending_accounts",
+        "registration_token = ?",
+        (registration_token,)
+    )
+    if pending is None:
+        return {
+            "status": "error",
+            "field": "general",
+            "message": "Registration not found"
+        }
+    verification_code = secrets.randbelow(900000) + 100000
+    code_expires = time.time() + 600
+    hashed_code = generate_password_hash(str(verification_code))
+
+    db.update(
+        "pending_accounts",
+        "verification_code, code_expires",
+        "registration_token = ?",
+        (verification_code, code_expires, registration_token)
+    )
+    send_verification_email(pending[3], pending[1], pending[2], verification_code)
+
+
+
 def login(email, password):
     
     account = db.fetchone(
