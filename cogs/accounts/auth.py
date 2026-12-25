@@ -61,13 +61,12 @@ def register(first_name, last_name, email, password):
     hashed_code = generate_password_hash(str(verification_code))
     
     db.insert(
-        "accounts",
+        "pending_accounts",
         """
         first_name,
         last_name,
         email,
         password,
-        is_verified,
         verification_code,
         code_expires
         """,
@@ -76,7 +75,6 @@ def register(first_name, last_name, email, password):
             last_name,
             email,
             hashed_password,
-            0,
             hashed_code,
             code_expires
         )
@@ -100,6 +98,11 @@ def register(first_name, last_name, email, password):
 def verify_email(email, code):
 
     account = db.fetchone(
+        "pending_accounts",
+        "email = ?",
+        (email,)
+    )
+    pending = db.fetchone(
         "accounts",
         "email = ?",
         (email,)
@@ -110,20 +113,20 @@ def verify_email(email, code):
             "field": "email",
             "message": "Account not found"
         }
-    if account[5] == 1:
+    if pending:
         return {
             "status": "error",
             "field": "email",
             "message": "Email already verified"
         }
-    if time.time() > account[7]:
+    if time.time() > pending[6]:
         return {
             "status": "error",
             "field": "code",
             "message": "Verification code expired"
         }
 
-    code_valid = check_password_hash(account[6], str(code))
+    code_valid = check_password_hash(pending[5], str(code))
 
     if not code_valid:
         return {
@@ -131,8 +134,12 @@ def verify_email(email, code):
             "field": "code",
             "message": "Invalid verification code"
         }
-
-    db.update(
+    db.delete(
+        "pending_accounts",
+        "email = ?",
+        (email,)
+    )
+    db.insert(
         "accounts",
         "is_verified = ?, verification_code = ?, code_expires = ?",
         "email = ?",
