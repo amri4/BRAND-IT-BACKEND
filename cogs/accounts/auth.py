@@ -162,17 +162,24 @@ def login(email, password):
     if not account[5]:
         return {
             "status": "error",
-            "field"
+            "field": "general",
+            "message": "This email isn't verified"
         }
 
     password_valid = check_password_hash(account[4], password)
 
     if not password_valid:
-        return "Invalid email or password"
+        return {
+            "status": "error",
+            "field": "general",
+            "message": "Invalid email or password"
+        }
 
     return {
         "id": account[0],
         "first_name": account[1],
         "last_name": account[2],
-        "email": account[3]
+        "email": account[3],
+        "status": "logged_in",
+        "message": "Logged in successfully"
     }
