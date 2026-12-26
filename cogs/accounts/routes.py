@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, session
 from .database import db
-from .auth import register, verify_email, login
+from .auth import register, verify_email, login, resend_verification_code
 
 accounts = Blueprint("accounts", __name__, url_prefix="/api/accounts")
 
@@ -23,6 +23,24 @@ def registration():
 
     result = register(first_name, last_name, email, password)
 
+    return jsonify(result)
+
+
+
+@accounts.route("/resend", methods=["POST"])
+def reverify():
+    data = request.get_json()
+
+    if not data:
+        return jsonify({
+            "status": "error",
+            "message": "Invalid request data."
+        }), 400
+
+    registration_token = data.get("registration_token")
+    
+    result = resend_verification_code(registration_token)
+    
     return jsonify(result)
 
 
