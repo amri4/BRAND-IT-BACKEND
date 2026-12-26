@@ -177,7 +177,17 @@ def resend_verification_code(registration_token):
         "registration_token = ?",
         (verification_code, code_expires, registration_token)
     )
-    send_verification_email(pending[3], pending[1], pending[2], verification_code)
+    ver_email = send_verification_email(pending[3], pending[1], pending[2], verification_code)
+
+    if not ver_email:
+        return {
+            "status": "error",
+            "message": "An error occured while sending the code"
+        }
+    return {
+        "status": "success",
+        "message": "A new verification code has been sent"
+    }
 
 
 
