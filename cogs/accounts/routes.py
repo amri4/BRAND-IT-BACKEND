@@ -100,7 +100,7 @@ def running_sessions():
         "id = ?",
         (running_session,)
     )
-    if account is None or not account[5]:
+    if account is None:
         session.clear()
         return jsonify({
             "status": "not_logged_in"
